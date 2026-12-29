@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/Rishab-s-Website/',
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
