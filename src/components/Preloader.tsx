@@ -141,43 +141,6 @@ export function Preloader({
       return { mesh, parts };
     });
 
-    const machine = (list: THREE.BufferGeometry[]) => {
-      const m = new THREE.Mesh(
-        mergeGeometries(list),
-        material()
-      );
-      scene.add(m);
-      return m;
-    };
-    const machines = [
-      machine([
-        box(9, 0.8, 3),
-        at(box(0.35, 5, 0.35), 3.8, 2.6, 1.2),
-        at(box(0.35, 5, 0.35), 3.8, 2.6, -1.2),
-        at(box(1, 1.2, 2.8), 3.8, 5.2),
-        at(cyl(0.18, 3.6), 2.2, 4.2, 1.2, H),
-      ]),
-      machine([
-        at(ring(1.7, 0.3), 2, 0),
-        at(ring(1.1, 0.25), -2.4, -0.4),
-        at(cyl(0.25, 4.6), -0.2, 0.9, 0, 1.2),
-        at(cyl(0.25, 3.4), -1.6, 1.4, 0, -0.35),
-        at(box(1.7, 0.45, 1), -2.3, 3.2),
-        at(cyl(0.25, 4), 2, 2, 0, 0.1),
-        at(cyl(0.2, 1.8), 1.5, 4, 0, H),
-      ]),
-      machine([
-        at(box(8, 0.9, 3), 0, 1),
-        at(box(2.4, 0.7, 3), 4.6, 1.8, 0, 0.45),
-        ...[-3.3, 3.3].flatMap((x) => [
-          at(cyl(0.2, 2.6), x, -0.6, 1.1),
-          at(cyl(0.2, 2.6), x, -0.6, -1.1),
-        ]),
-      ]),
-    ];
-
-    let spread = 22;
-    let low = -14;
     const resize = () => {
       const w = el.clientWidth;
       const h = el.clientHeight;
@@ -190,9 +153,6 @@ export function Preloader({
         108 / (2 * Math.tan(THREE.MathUtils.degToRad(15)) * a),
         102
       );
-      const half = cam.position.z * Math.tan(THREE.MathUtils.degToRad(15));
-      spread = Math.min(half * a * 0.62, 30);
-      low = -half * 0.68;
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
@@ -217,17 +177,6 @@ export function Preloader({
           mesh.setMatrixAt(i, dummy.matrix);
         });
         mesh.instanceMatrix.needsUpdate = true;
-      });
-      machines.forEach((m, i) => {
-        const k = ease((t - 3.0 - i * 0.25) / 1.4);
-        const s = Math.min(spread / 24, 1) * k;
-        m.scale.setScalar(s);
-        m.position.set(
-          (i - 1) * spread * (1 + (1 - k) * 3),
-          low - (i === 1 ? 0.5 : 0),
-          0
-        );
-        m.rotation.y = Math.sin(t * 0.7 + i * 2) * 0.45;
       });
       gl.render(scene, cam);
     });

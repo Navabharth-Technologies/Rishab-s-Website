@@ -9,21 +9,32 @@ interface ServicesSectionProps {
 
 interface ServiceStageProps {
   service: ClinicService;
+  index: number;
   onSelectService: (serviceName: string) => void;
 }
 
-function ServiceScrollStage({ service, onSelectService }: ServiceStageProps) {
+function ServiceScrollStage({
+  service,
+  index,
+  onSelectService,
+}: ServiceStageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ["start start", "end end"],
   });
 
+  const isLeft = index % 2 === 0;
+
   // Phase 1 (0 -> 0.25): True fullscreen HD image (100vw x 100vh)
-  // Phase 2 (0.25 -> 0.60): Image smoothly glides & resizes to the left panel
+  // Phase 2 (0.25 -> 0.60): Image smoothly glides & resizes alternately Left or Right
   const imageWidth = useTransform(scrollYProgress, [0.15, 0.55], ["100%", "48%"]);
   const imageHeight = useTransform(scrollYProgress, [0.15, 0.55], ["100vh", "76vh"]);
-  const imageLeft = useTransform(scrollYProgress, [0.15, 0.55], ["0%", "2%"]);
+  const imageLeft = useTransform(
+    scrollYProgress,
+    [0.15, 0.55],
+    ["0%", isLeft ? "2%" : "50%"]
+  );
   const imageRadius = useTransform(scrollYProgress, [0.15, 0.55], [0, 24]);
 
   const contentOpacity = useTransform(scrollYProgress, [0.35, 0.6], [0, 1]);
@@ -52,13 +63,15 @@ function ServiceScrollStage({ service, onSelectService }: ServiceStageProps) {
           )}
         </motion.div>
 
-        {/* Right Panel: Full-Height Detailed Clinical Content */}
+        {/* Opposite Panel: Full-Height Detailed Clinical Content */}
         <motion.div
           style={{
             opacity: contentOpacity,
             y: contentY,
           }}
-          className="relative z-20 ml-auto flex w-full flex-col justify-center px-6 py-10 sm:px-10 lg:w-[48%] lg:pr-14"
+          className={`relative z-20 flex w-full flex-col justify-center px-6 py-10 sm:px-10 lg:w-[48%] ${
+            isLeft ? "ml-auto lg:pr-14" : "mr-auto lg:pl-14"
+          }`}
         >
           <span className="text-xs font-bold tracking-[0.2em] text-[#0084FF] uppercase">
             {service.category}
@@ -135,12 +148,13 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         </p>
       </div>
 
-      {/* Sequential Fullscreen-to-Left-Panel Scroll Stages for All 18 Services */}
+      {/* Sequential Fullscreen-to-Alternating-Panel Scroll Stages for All 18 Services */}
       <div>
-        {SERVICES.map((service) => (
+        {SERVICES.map((service, index) => (
           <ServiceScrollStage
             key={service.id}
             service={service}
+            index={index}
             onSelectService={onSelectService}
           />
         ))}
