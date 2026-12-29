@@ -125,7 +125,7 @@ export function Hero({ ready }: { ready: boolean }) {
             }}
           >
             <img
-              src="/hero-bone.jpg"
+              src={`${import.meta.env.BASE_URL}hero-bone.jpg`}
               alt="3D Anatomical Knee Joint and Femur Bone"
               className="h-[52vh] w-auto object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,black_62%,transparent_98%)] sm:h-[60vh]"
             />

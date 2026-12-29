@@ -2,15 +2,15 @@ import { motion } from "framer-motion";
 import { Camera } from "lucide-react";
 
 const GALLERY_ITEMS = [
-  { id: "g-1", title: "Rishab Brand Wall & Lounge", src: "/gallery/gallery-1.jpg" },
-  { id: "g-2", title: "Degrees & Registrations", src: "/gallery/gallery-2.jpg" },
-  { id: "g-3", title: "Treatment & Therapy Beds", src: "/gallery/gallery-3.jpg" },
-  { id: "g-4", title: "Waiting Lounge", src: "/gallery/gallery-4.jpg" },
-  { id: "g-5", title: "Rehabilitation & Gym Zone", src: "/gallery/gallery-5.jpg" },
-  { id: "g-6", title: "MPT Graduation & Gold Medal", src: "/gallery/gallery-6.jpg" },
-  { id: "g-7", title: "Doctor Consultation Cabin", src: "/gallery/gallery-7.jpg" },
-  { id: "g-8", title: "Clinical Inspiration", src: "/gallery/gallery-8.jpg" },
-  { id: "g-9", title: "Reception Desk", src: "/gallery/gallery-9.jpg" },
+  { id: "g-1", title: "Rishab Brand Wall & Lounge", src: `${import.meta.env.BASE_URL}gallery/gallery-1.jpg` },
+  { id: "g-2", title: "Degrees & Registrations", src: `${import.meta.env.BASE_URL}gallery/gallery-2.jpg` },
+  { id: "g-3", title: "Treatment & Therapy Beds", src: `${import.meta.env.BASE_URL}gallery/gallery-3.jpg` },
+  { id: "g-4", title: "Waiting Lounge", src: `${import.meta.env.BASE_URL}gallery/gallery-4.jpg` },
+  { id: "g-5", title: "Rehabilitation & Gym Zone", src: `${import.meta.env.BASE_URL}gallery/gallery-5.jpg` },
+  { id: "g-6", title: "MPT Graduation & Gold Medal", src: `${import.meta.env.BASE_URL}gallery/gallery-6.jpg` },
+  { id: "g-7", title: "Doctor Consultation Cabin", src: `${import.meta.env.BASE_URL}gallery/gallery-7.jpg` },
+  { id: "g-8", title: "Clinical Inspiration", src: `${import.meta.env.BASE_URL}gallery/gallery-8.jpg` },
+  { id: "g-9", title: "Reception Desk", src: `${import.meta.env.BASE_URL}gallery/gallery-9.jpg` },
 ];
 
 export function GallerySection() {

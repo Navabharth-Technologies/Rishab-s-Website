@@ -66,7 +66,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Muscle knots, myofascial pain, neck/shoulder tightness, and sports injuries.",
-    image: "/services/dry-needling.jpg",
+    image: `${import.meta.env.BASE_URL}services/dry-needling.jpg`,
   },
   {
     id: "cupping",
@@ -83,7 +83,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Muscle tightness, back discomfort, and shoulder stiffness.",
-    image: "/services/cupping.jpg",
+    image: `${import.meta.env.BASE_URL}services/cupping.jpg`,
   },
   {
     id: "taping",
@@ -100,7 +100,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Athletes, active individuals, muscle strains, and joint injuries.",
-    image: "/services/taping.jpg",
+    image: `${import.meta.env.BASE_URL}services/taping.jpg`,
   },
   {
     id: "laser-therapy",
@@ -117,7 +117,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Muscle injuries, joint discomfort, tendon conditions, and soft tissue pain.",
-    image: "/services/laser-therapy.jpg",
+    image: `${import.meta.env.BASE_URL}services/laser-therapy.jpg`,
   },
   {
     id: "shortwave-diathermy",
@@ -134,7 +134,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Chronic muscular tightness, joint stiffness, and musculoskeletal discomfort.",
-    image: "/services/shortwave-diathermy.jpg",
+    image: `${import.meta.env.BASE_URL}services/shortwave-diathermy.jpg`,
   },
   {
     id: "paraffin-wax",
@@ -151,7 +151,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Hand stiffness, arthritis-related symptoms, and finger-joint discomfort.",
-    image: "/services/paraffin-wax.jpg",
+    image: `${import.meta.env.BASE_URL}services/paraffin-wax.jpg`,
   },
   {
     id: "shockwave-therapy",
@@ -168,7 +168,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Plantar fasciitis, Achilles tendinopathy, tennis elbow, and shoulder tendons.",
-    image: "/services/shockwave-therapy.jpg",
+    image: `${import.meta.env.BASE_URL}services/shockwave-therapy.jpg`,
   },
   {
     id: "traction-therapy",
@@ -185,7 +185,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Cervical or lumbar conditions, radiating pain, and spinal stiffness.",
-    image: "/services/traction-therapy.jpg",
+    image: `${import.meta.env.BASE_URL}services/traction-therapy.jpg`,
   },
   {
     id: "cryotherapy",
@@ -202,7 +202,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Sports injuries, acute muscle strains, joint sprains, and localised swelling.",
-    image: "/services/cryotherapy.jpg",
+    image: `${import.meta.env.BASE_URL}services/cryotherapy.jpg`,
   },
   {
     id: "post-surgery-rehab",
@@ -219,7 +219,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Knee/hip replacement, ligament reconstruction, fracture fixation, and spine surgery.",
-    image: "/services/post-surgery-rehab.jpg",
+    image: `${import.meta.env.BASE_URL}services/post-surgery-rehab.jpg`,
   },
   {
     id: "sports-injury",
@@ -236,7 +236,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Athletes, runners, gym enthusiasts, ligament injuries, and overuse strains.",
-    image: "/services/sports-injury.jpg",
+    image: `${import.meta.env.BASE_URL}services/sports-injury.jpg`,
   },
   {
     id: "neurological-rehab",
@@ -253,7 +253,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Stroke recovery, Parkinson's disease, spinal cord injuries, and MS.",
-    image: "/services/neurological-rehab.jpg",
+    image: `${import.meta.env.BASE_URL}services/neurological-rehab.jpg`,
   },
   {
     id: "womens-health",
@@ -270,7 +270,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Pregnancy back pain, postnatal weakness, and pelvic floor dysfunction.",
-    image: "/services/womens-health.jpg",
+    image: `${import.meta.env.BASE_URL}services/womens-health.jpg`,
   },
   {
     id: "post-operative-rehab",
@@ -287,7 +287,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Orthopaedic, joint, ligament, and soft tissue surgical procedures.",
-    image: "/services/post-operative-rehab.png",
+    image: `${import.meta.env.BASE_URL}services/post-operative-rehab.png`,
   },
   {
     id: "geriatric-physiotherapy",
@@ -304,7 +304,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Older adults with joint stiffness, arthritis, weakness, or balance issues.",
-    image: "/services/geriatric-physiotherapy.jpg",
+    image: `${import.meta.env.BASE_URL}services/geriatric-physiotherapy.jpg`,
   },
   {
     id: "gait-balance",
@@ -321,7 +321,7 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Walking difficulties, balance issues, and post-surgical mobility limits.",
-    image: "/services/gait-balance.jpg",
+    image: `${import.meta.env.BASE_URL}services/gait-balance.jpg`,
   },
   {
     id: "cardiac-rehab",
@@ -338,6 +338,6 @@ export const SERVICES: ClinicService[] = [
     ],
     suitableFor:
       "Medically cleared individuals post-heart attack, angioplasty, or cardiac surgery.",
-    image: "/services/cardiac-rehab.jpg",
+    image: `${import.meta.env.BASE_URL}services/cardiac-rehab.jpg`,
   },
 ];
