@@ -8,7 +8,6 @@ const at = (g: THREE.BufferGeometry, x = 0, y = 0, z = 0, rz = 0) =>
   g.rotateZ(rz).translate(x, y, z);
 const cyl = (r: number, h: number) => new THREE.CylinderGeometry(r, r, h, 20);
 const ball = (r: number) => new THREE.SphereGeometry(r, 24, 16);
-const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
 const ring = (r: number, t: number) => new THREE.TorusGeometry(r, t, 12, 32);
 const H = Math.PI / 2;
 
