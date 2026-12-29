@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Preloader } from "./components/Preloader";
 import { Hero } from "./components/Hero";
@@ -13,6 +13,13 @@ import { LocationBookingSection } from "./components/LocationBookingSection";
 export function App() {
   const [selectedService, setSelectedService] = useState("");
   const [loadingDone, setLoadingDone] = useState(false);
+
+  useEffect(() => {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#F8FAFF] text-slate-900">
